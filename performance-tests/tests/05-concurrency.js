@@ -19,8 +19,8 @@ import { BASE_URL, HEADERS }       from '../config/constants.js';
 
 // ID del reward y coupon a estresar
 // Usa uno que exista en QA y tenga stock
-const CONCURRENCY_REWARD_ID = 'reward_001';  // <-- cambia al ID real
-const CONCURRENCY_COUPON_ID = 'coupon_001';  // <-- cambia al ID real
+const CONCURRENCY_REWARD_ID = '47';  // <-- cambia al ID real
+const CONCURRENCY_COUPON_ID = '202685';  // <-- cambia al ID real
 
 export const options = {
   scenarios: {
