@@ -9,7 +9,7 @@ export const BASE_URL = 'https://pre-middleware-app.herokuapp.com';
 // Ajusta estos valores antes de correr los tests
 export const TEST_DATA = {
   // IDs de rewards existentes en QA
-  rewardIds: ['47', '45', '11', '115', '114', '81'],
+  rewardIds: ['48', '45', '11', '115', '114', '81'],
 
   // IDs de coupons existentes en QA
   couponIds: ['202687', '202686', '202685', '202684', '202683', '202689', '202688'],

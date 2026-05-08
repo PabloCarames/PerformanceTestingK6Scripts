@@ -4,9 +4,9 @@ import { sleep } from 'k6';
 import { login, QA_USER } from '../helpers/auth.js';
 import { flowHome, flowClub, flowPoints, flowProgress }
   from '../flows/entrypoints.js';
-import { flowRewardsList }    from '../flows/listings.js';
-import { flowRewardDetail }   from '../flows/details.js';
-import { THRESHOLDS }         from '../config/constants.js';
+import { flowRewardsList } from '../flows/listings.js';
+import { flowRewardDetail } from '../flows/details.js';
+import { THRESHOLDS } from '../config/constants.js';
 
 // =============================================
 // PRUEBA 1: BASELINE TÉCNICO
@@ -18,35 +18,33 @@ import { THRESHOLDS }         from '../config/constants.js';
 // COMANDO: k6 run tests/01-baseline.js
 
 export const options = {
-//   stages: [
-//     { duration: '1m', target: 50  },   // sube suave
-//     { duration: '3m', target: 100 },   // mantiene 100
-//     { duration: '1m', target: 0   },   // baja
-//   ],
-//   thresholds: {
-//     ...THRESHOLDS.strict,              // más estricto en baseline
-//     'home_duration':     ['p(95)<1500'],
-//     'club_duration':     ['p(95)<1500'],
-//     'rewards_duration':  ['p(95)<1500'],
-//   },
-stages: [
+  // stages: [
+  //   { duration: '1m', target: 50  },   // sube suave
+  //   { duration: '3m', target: 100 },   // mantiene 100
+  //   { duration: '1m', target: 0   },   // baja
+  // ],
+  thresholds: {
+    ...THRESHOLDS.strict,              // más estricto en baseline
+    'home_duration': ['p(95)<1500'],
+    'club_duration': ['p(95)<1500'],
+    'rewards_duration': ['p(95)<1500'],
+    'http_req_duration': ['p(95)<2000'], // Umbral estricto para ver cuándo se rompe
+    'http_req_failed': ['rate<0.01'],
+  },
+  stages: [
     // Mantenemos la carga en cada nivel para observar el comportamiento
-    { duration: '1m', target: 20 },  // Nivel base
-    { duration: '2m', target: 20 },
-    { duration: '1m', target: 40 },  // Sabemos que aquí va bien
+    { duration: '1m', target: 40 },  // Nivel base
     { duration: '2m', target: 40 },
-    { duration: '1m', target: 60 },  // ¿Se rompe aquí?
-    { duration: '2m', target: 60 },
     { duration: '1m', target: 80 },  // ¿O aquí?
     { duration: '2m', target: 80 },
     { duration: '1m', target: 100 }, // ¿O aquí?
     { duration: '2m', target: 100 },
     { duration: '1m', target: 0 },
   ],
-  thresholds: {
-    'http_req_duration': ['p(95)<2000'], // Umbral estricto para ver cuándo se rompe
-    'http_req_failed':   ['rate<0.01'],
-  },
+  // thresholds: {
+  //   'http_req_duration': ['p(95)<2000'], // Umbral estricto para ver cuándo se rompe
+  //   'http_req_failed':   ['rate<0.01'],
+  // },
   summaryTrendStats: ['avg', 'min', 'max', 'p(90)', 'p(95)', 'p(99)'],
 };
 
@@ -81,8 +79,8 @@ export default function () {
   sleep(1);
 }
 
-// export function handleSummary(data) {
-//   return {
-//     "reporte-baseline.html": htmlReport(data),
-//   };
-// }
+export function handleSummary(data) {
+  return {
+    "reporte-baseline.html": htmlReport(data),
+  };
+}

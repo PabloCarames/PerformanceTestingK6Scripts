@@ -18,11 +18,15 @@ k6 run tests/02-realistic-load.js \
   --out json=resultados/02-realistic-$(date +%Y%m%d).json
 k6-reporter resultados_baseline.json --report-name "Reporte Baseline 100 Usuarios"
 k6 run tests/01-baseline.js --out json=resultados_baseline.json
-k6 run tests/01-baseline.js --out web-dashboard
+
 
 ### Con dashboard en tiempo real
 k6 run tests/03-max-load.js \
   --out web-dashboard
+k6 run tests/01-baseline.js --out web-dashboard
+k6 run tests/01-baseline.js --out 'web-dashboard=period=1s'
+        =export=report.html
+
 
 ### Con CSV para Excel
 k6 run tests/04-stress.js \
